@@ -2,14 +2,25 @@
 
 **Description:** Imports the design spaces from a CAD body and creates a fe mesh with the specified edge length
 
-**Parameters:**
+**Basic Parameters:**
 
-* *Filepath* `DesignSpace.Path`: 
-* *Scalar* `MeshSize`: controls the edge length of the fe mesh
+* *`Filepath`* `DesignSpace.Path`:
+
+    file path to the design space. CAD guide in progress
+
+* *`Scalar`* `MeshSize`:
+
+    controls the edge length of the fe mesh
+
+**Advanced Parameters:**
+
+* *`Scalar`* `Feature angle`: 
+
+    adjust if design space contains shallow angles that need to be resolved accuratly (e.g. near boundaries)
 
 **Content:**
 
-| *Part*      | DesignSpace |  |
+| *Part* | DesignSpace |  |
 | --- | --- | --- |
 | *Filepath* | Path | "test.step" |
 | *Bool* | Rotate Y to Z | false |
