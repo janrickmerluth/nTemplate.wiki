@@ -1,6 +1,34 @@
 ## 01. Import + Meshing
 
-## 02. Face Seletions
+**Description:** Imports the design spaces from a CAD body and creates a fe mesh with the specified edge length
+
+**Parameters:**
+
+* *Filepath* `DesignSpace.Path`: 
+* *Scalar* `MeshSize`: controls the edge length of the fe mesh
+
+**Content:**
+
+| *Part*      | DesignSpace |  |
+| --- | --- | --- |
+| *Filepath* | Path | "test.step" |
+| *Bool* | Rotate Y to Z | false |
+| *Enum* | Heal CAD | Basic |
+| *Bool* | Check Model | true |
+
+| *Scalar* | MeshSize |
+| --- | --- |
+
+| *FE Mesh* | FEMesh | |
+| --- | --- | --- |
+| *CAD Body* | CAD Body | DesignSpace.bodies[0] |
+| *Scalar Field* | Edge Length | MeshSize |
+| *Enum* | Geometric order | Quadratic |
+| *Scalar* | Span Angle | 30 deg |
+| *Scalar* | Growth rate | 2 |
+| *Scalar* | Feature angle | 30 deg |
+
+## 02. Face Selections
 
 ## 03. Restraints
 
