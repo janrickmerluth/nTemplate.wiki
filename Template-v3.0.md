@@ -4,7 +4,7 @@
 
 **Basic Parameters:**
 
-* *`Filepath`* `DesignSpace.Path`:
+* *`Filepath`* `DesignSpace`.`Path`:
 
     file path to the design space. CAD guide in progress
 
@@ -18,30 +18,34 @@
 
     adjust if design space contains shallow angles that need to be resolved accuratly (e.g. near boundaries)
 
-**Content:**
-
-| *Part* | DesignSpace |  |
-| --- | --- | --- |
-| *Filepath* | Path | "test.step" |
-| *Bool* | Rotate Y to Z | false |
-| *Enum* | Heal CAD | Basic |
-| *Bool* | Check Model | true |
-
-| *Scalar* | MeshSize |
-| --- | --- |
-
-| *FE Mesh* | FEMesh | |
-| --- | --- | --- |
-| *CAD Body* | CAD Body | DesignSpace.bodies[0] |
-| *Scalar Field* | Edge Length | MeshSize |
-| *Enum* | Geometric order | Quadratic |
-| *Scalar* | Span Angle | 30 deg |
-| *Scalar* | Growth rate | 2 |
-| *Scalar* | Feature angle | 30 deg |
-
 ## 02. Face Selections
 
+**Description:** Selects colored faces for usages as FE-Boundaries
+
+**Basic Parameters:**
+
+none
+
+**Advanced Parameters:**
+
+none
+
 ## 03. Restraints
+
+
+**Description:** Restrains selected faces for all loadcases. `Restraint 1` may be duplicated if multiple restraints are needed. All Restraints have to be present in all loadcases! (see 04. Loadcases)
+
+**Basic Parameters:**
+
+* *`CAD Face List`* `Restraint 1`.`CAD faces`:
+
+    Color selection of cad faces to be restrained
+
+**Advanced Parameters:**
+
+* *`Scalar`* `Restraint 1`.`Ux`/`Uy`/`Uz`/`Rx`/`Ry`/`Rz`: 
+
+    set to empty if selected direction/orientation should be kept unconstrained. Unconstrained directions should be restrained by another restrained to ensure static determinedness.
 
 ## 04. Loadcases
 
